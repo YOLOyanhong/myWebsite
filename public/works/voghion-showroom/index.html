@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fafaf7">
+  <title>南湖基金小镇 · 唯今国际数字展厅 — YOLO</title>
+  <meta name="description" content="以裸眼 3D 和 AI 数字人为核心的沉浸式投影互动；独立完成从创意策划到落地制作的全流程项目。">
+  <meta property="og:title" content="南湖基金小镇 · 唯今国际数字展厅 — YOLO">
+  <meta property="og:description" content="以裸眼 3D 和 AI 数字人为核心的沉浸式投影互动；独立完成从创意策划到落地制作的全流程项目。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23c6dfc8'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='29' font-weight='700' text-anchor='middle' fill='%232b2b2b'%3EY%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+:root {
+  --bg: #fafaf7;
+  --bg-soft: #f3f5ef;
+  --ink: #2b2b2b;
+  --ink-soft: #4d4f4b;
+  --muted: #6f736b;
+  --line: #e5e6df;
+  --green: #c6dfc8;
+  --green-soft: #edf4ec;
+  --green-deep: #6f9277;
+  --white: #ffffff;
+  --font-sans: "Helvetica Neue", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+  --gutter: clamp(24px, 5vw, 72px);
+  --max-width: 1240px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+}
+::selection { color: var(--ink); background: var(--green); }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p, figure { margin: 0; }
+.container { width: min(var(--max-width), calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: 10001;
+  padding: 10px 16px; color: var(--white); background: var(--ink);
+  font-size: 12px; letter-spacing: 0.08em; transform: translateY(-160%);
+  transition: transform 0.25s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 4px; }
+
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+  border-bottom: 1px solid transparent;
+}
+.site-header.is-scrolled {
+  background: rgba(250, 250, 247, 0.9);
+  border-bottom-color: var(--line);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.header-inner {
+  width: min(var(--max-width), calc(100% - var(--gutter) * 2));
+  height: 84px; margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 17px; font-weight: 650; letter-spacing: 0.16em; line-height: 1;
+}
+.brand-dot {
+  width: 6px; height: 6px; margin-top: -1px; border-radius: 50%;
+  background: var(--green-deep); transition: transform 0.35s var(--ease), background-color 0.35s ease;
+}
+.brand:hover .brand-dot { transform: scale(1.7); background: var(--green); }
+.nav { display: flex; align-items: center; gap: clamp(22px, 3vw, 46px); }
+.nav a {
+  position: relative; padding: 6px 0; font-size: 13px; font-weight: 500;
+  letter-spacing: 0.08em; line-height: 1;
+}
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: var(--ink); transform: scaleX(0); transform-origin: right center;
+  transition: transform 0.4s var(--ease);
+}
+.nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: left center; }
+
+.page-main { padding-top: 84px; }
+.detail-hero {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(36px, 6vw, 88px); align-items: center;
+  padding: clamp(54px, 7vw, 96px) 0 clamp(64px, 9vw, 120px);
+}
+.eyebrow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+  color: var(--muted); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.16em; line-height: 1.5; text-transform: uppercase;
+}
+.eyebrow a { border-bottom: 1px solid transparent; transition: border-color 0.25s ease; }
+.eyebrow a:hover { border-color: var(--ink); }
+.eyebrow .slash { color: var(--green-deep); }
+.detail-hero h1 {
+  margin: 18px 0 22px; font-size: clamp(42px, 5.6vw, 78px);
+  font-weight: 600; line-height: 1.02; letter-spacing: -0.04em;
+}
+.lede { max-width: 600px; color: var(--ink-soft); font-size: clamp(16px, 1.55vw, 20px); line-height: 1.95; }
+.hero-meta {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 24px;
+  margin: 32px 0 34px; padding-top: 24px; border-top: 1px solid var(--line);
+  font-size: 13px; line-height: 1.8;
+}
+.hero-meta dt { color: var(--muted); letter-spacing: 0.06em; white-space: nowrap; }
+.hero-meta dd { margin: 0; color: var(--ink); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
+.button {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 0; border-bottom: 1px solid var(--ink);
+  font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+  transition: gap 0.3s var(--ease), border-color 0.3s ease;
+}
+.button:hover { gap: 16px; border-color: var(--green-deep); }
+.text-link { color: var(--muted); font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.text-link:hover { color: var(--ink); border-color: var(--ink); }
+.detail-hero-media { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #e9ece6; box-shadow: 0 26px 70px rgba(43, 43, 43, 0.12); }
+.detail-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.detail-hero.is-portrait .detail-hero-media { aspect-ratio: 3 / 4; width: min(100%, 440px); justify-self: end; }
+
+.detail-section { padding: clamp(56px, 7.5vw, 100px) 0; border-top: 1px solid var(--line); }
+.section-label { margin-bottom: 16px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; line-height: 1.5; text-transform: uppercase; }
+.detail-section h2 { max-width: 780px; margin-bottom: 28px; font-size: clamp(28px, 3.2vw, 42px); font-weight: 600; line-height: 1.16; letter-spacing: -0.03em; }
+.prose { max-width: 800px; }
+.prose p { margin-bottom: 18px; color: var(--ink-soft); font-size: 16.5px; line-height: 2; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+.role-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.role-card { min-width: 0; padding: 24px 22px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.5); }
+.role-card h3 { font-size: 14px; font-weight: 600; letter-spacing: 0.03em; line-height: 1.5; }
+.role-card p { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.95; }
+.result { margin-top: 28px; padding: 28px 34px; max-width: 920px; border-left: 2px solid var(--green-deep); background: var(--green-soft); }
+.result-label { margin-bottom: 10px; color: var(--green-deep); font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+.result p { color: var(--ink); font-size: clamp(19px, 2.1vw, 26px); font-weight: 500; line-height: 1.55; letter-spacing: -0.015em; }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; border: 1px solid var(--line); background: var(--line); gap: 1px; }
+.step { min-width: 0; padding: 22px 20px; background: var(--bg); }
+.step span { display: block; margin-bottom: 10px; color: var(--green-deep); font-size: 10px; font-weight: 600; letter-spacing: 0.16em; }
+.step strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.step p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+.stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; border-top: 1px solid var(--line); }
+.stage { display: grid; grid-template-columns: 94px minmax(0, 1fr); gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.stage span { color: var(--green-deep); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; line-height: 2; text-transform: uppercase; }
+.stage strong { font-size: 14px; font-weight: 600; line-height: 1.7; }
+
+.media-section { padding-bottom: clamp(64px, 8vw, 110px); }
+.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.video-grid.single { grid-template-columns: 1fr; max-width: 900px; }
+.video-grid.portrait { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.video-card { margin: 0; min-width: 0; }
+.video-card video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #111; border-radius: 2px; box-shadow: 0 18px 46px rgba(43, 43, 43, 0.12); }
+.video-grid.portrait .video-card video { aspect-ratio: 9 / 16; }
+.video-card figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.video-card figcaption strong { color: var(--ink); font-size: 13px; font-weight: 600; }
+.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.media-grid.portrait { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.media-grid.single { grid-template-columns: 1fr; }
+.media-figure { margin: 0; min-width: 0; }
+.media-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e9ece6; }
+.media-figure.portrait img { aspect-ratio: 9 / 16; }
+.media-figure.wide img { aspect-ratio: 10 / 3; }
+.media-figure.panorama img { aspect-ratio: 6.4 / 1; }
+.media-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.media-figure figcaption strong { color: var(--ink); font-weight: 600; }
+.media-stack { display: grid; gap: 24px; margin-top: 28px; }
+.note { max-width: 760px; margin-top: 24px; color: var(--muted); font-size: 12.5px; line-height: 1.85; }
+
+.project-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0 0 clamp(64px, 8vw, 100px); }
+.project-nav a { display: block; min-width: 0; padding: 24px 26px; border: 1px solid var(--line); transition: border-color 0.3s ease, background-color 0.3s ease; }
+.project-nav a:hover { border-color: var(--green-deep); background: var(--green-soft); }
+.project-nav span { display: block; margin-bottom: 8px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.project-nav strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.project-nav a:last-child { text-align: right; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--muted); font-size: 11px; letter-spacing: 0.04em; }
+.footer-inner a { border-bottom: 1px solid transparent; }
+.footer-inner a:hover { border-color: var(--ink); color: var(--ink); }
+
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.75s ease, transform 0.85s var(--ease); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (max-width: 980px) {
+  .detail-hero { grid-template-columns: 1fr; gap: 40px; }
+  .detail-hero-media { width: 100%; }
+  .detail-hero.is-portrait .detail-hero-media { justify-self: start; max-width: 400px; }
+  .role-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .header-inner { height: 64px; gap: 18px; }
+  .brand { font-size: 15px; letter-spacing: 0.14em; }
+  .nav { gap: 18px; }
+  .nav a { font-size: 11px; letter-spacing: 0.05em; }
+  .page-main { padding-top: 64px; }
+  .detail-hero { padding-top: 40px; padding-bottom: 58px; }
+  .detail-hero h1 { font-size: clamp(38px, 11.5vw, 56px); margin-top: 16px; }
+  .detail-hero .lede { font-size: 16px; line-height: 1.9; }
+  .hero-meta { grid-template-columns: 1fr; gap: 4px; margin: 26px 0 28px; padding-top: 18px; }
+  .hero-meta dt { margin-top: 8px; }
+  .hero-meta dt:first-child { margin-top: 0; }
+  .detail-section h2 { font-size: clamp(26px, 7.5vw, 34px); }
+  .prose p { font-size: 15.5px; line-height: 1.95; }
+  .result { padding: 22px 20px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .stage { grid-template-columns: 80px minmax(0, 1fr); gap: 10px; }
+  .video-grid, .video-grid.portrait { grid-template-columns: 1fr; }
+  .media-grid { grid-template-columns: 1fr; }
+  .media-grid.portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .media-figure figcaption { font-size: 11px; }
+  .project-nav { grid-template-columns: 1fr; }
+  .project-nav a:last-child { text-align: left; }
+  .footer-inner { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .brand-dot, .nav a::after, .button { transition: none; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html" aria-label="YOLO，回到首页">YOLO<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#works" class="is-active" aria-current="page">Works</a>
+        <a href="../../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <div class="container">
+      <section class="detail-hero">
+        <div class="detail-hero-copy">
+          <p class="eyebrow"><a href="../../index.html#works">Works</a><span class="slash">/</span><span>2023.08 — 2023.11</span></p>
+          <h1>南湖基金小镇 · 唯今国际数字展厅</h1>
+          <dl class="hero-meta">
+            <dt>年份</dt><dd>2023.08 — 2023.11</dd><dt>角色</dt><dd>创意策划 / 交互设计 / 全流程制作</dd><dt>场景</dt><dd>数字展厅 · 沉浸式投影</dd>
+          </dl>
+          <div class="hero-actions">
+            <a class="button" href="#footage">查看项目片段 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="../../index.html#works">返回 Works</a>
+          </div>
+        </div>
+        <div class="detail-hero-media">
+          <img src="../../assets/works/voghion/hero.webp" alt="唯今国际数字展厅的沉浸式投影空间" fetchpriority="high">
+        </div>
+      </section>
+
+      
+<section class="detail-section">
+  <div class="section-label reveal">01 / 项目背景</div>
+  <h2 class="reveal">走进一个由投影和数字人组成的空间</h2>
+  <div class="prose reveal">
+    <p>南湖基金小镇-唯今国际数字展厅项目，是一套基于裸眼 3D 与数字人技术的沉浸式投影互动。目标是通过数字人技术与互动元素，让参观者仿佛置身于一个虚拟的数字世界。</p>
+    <p>独立完成从创意策划到落地制作的全流程项目。项目内容包括沉浸式投影空间、交互界面、企业宣传片、裸眼 3D 内容与 AI 数字人。</p>
+  </div>
+</section>
+<section class="detail-section">
+  <div class="section-label reveal">02 / 全流程工作</div>
+  <h2 class="reveal">从创意策划到 AI 数字人校对</h2>
+  <div class="role-grid">
+    <article class="role-card reveal"><h3>策划与交互</h3><p>负责创意策划、方案沟通与交互设计。</p></article>
+    <article class="role-card reveal"><h3>内容与分镜</h3><p>设计企业宣传片的分镜脚本，完成主画面剪辑制作，以及待机状态的裸眼 3D 内容。</p></article>
+    <article class="role-card reveal"><h3>三维与数字人</h3><p>完成三维动画的建模与渲染，校对并优化 AI 数字人。</p></article>
+  </div>
+  <div class="result reveal"><div class="result-label">结果</div><p>项目顺利完成。唯今国际与南湖基金小镇展厅的沉浸式投影空间获得客户高度认可，参观者能够完全沉浸在虚拟环境中。</p></div>
+</section>
+<section class="detail-section media-section" id="footage">
+  <div class="section-label reveal">03 / 现场与数字人</div>
+  <h2 class="reveal">投影、空间与数字人</h2>
+  <div class="video-grid reveal">
+    <figure class="video-card"><video controls muted loop playsinline preload="metadata" poster="../../assets/works/voghion/poster-live.webp" aria-label="现场 / 沉浸式投影"><source src="../../assets/works/voghion/clip-live.mp4" type="video/mp4">您的浏览器不支持视频播放。</video><figcaption><strong>现场 / 沉浸式投影</strong><span>投影空间里的品牌画面</span></figcaption></figure>
+    <figure class="video-card"><video controls muted loop playsinline preload="metadata" poster="../../assets/works/voghion/poster-digital-human.webp" aria-label="AI 数字人"><source src="../../assets/works/voghion/clip-digital-human.mp4" type="video/mp4">您的浏览器不支持视频播放。</video><figcaption><strong>AI 数字人</strong><span>数字人画面</span></figcaption></figure>
+  </div>
+  <div class="media-stack reveal">
+    <figure class="media-figure wide"><img loading="lazy" src="../../assets/works/voghion/still-standby-wide.webp" alt="唯今国际数字展厅的待机画面"><figcaption><strong>待机画面</strong> · 南湖基金小镇标识</figcaption></figure>
+    <figure class="media-figure panorama"><img loading="lazy" src="../../assets/works/voghion/panorama.webp" alt="唯今国际数字展厅互动画面的全景"><figcaption><strong>互动画面全景</strong> · 世界地图与 AI 数字人</figcaption></figure>
+  </div>
+  <div class="media-grid single reveal">
+    <figure class="media-figure"><img loading="lazy" src="../../assets/works/voghion/still-live.webp" alt="唯今国际数字展厅现场的粉色投影空间"><figcaption><strong>现场</strong> · 投影空间</figcaption></figure>
+  </div>
+</section>
+
+
+      <nav class="project-nav" aria-label="项目导航">
+        <a href="../porsche-spray/index.html"><span>← 上一个项目</span><strong>保时捷喷瓶互动</strong></a>
+        <a href="../porsche-visitor-journey/index.html"><span>下一个项目 →</span><strong>上海保时捷总部 Visitor Journey</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 YOLO</p>
+      <a href="../../index.html#works">Back to Works ↑</a>
+    </div>
+  </footer>
+  <script>
+(function () {
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 10);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  items.forEach(function (el) { observer.observe(el); });
+})();
+</script>
+</body>
+</html>
