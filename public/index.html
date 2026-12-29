@@ -1645,23 +1645,6 @@
       pointer-events: none;
     }
     .fragment-card-play svg { width: 10px; height: 11px; margin-left: 1px; }
-    .fragments-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding-top: 16px;
-      border-top: 1px solid #dfe2d9;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .fragments-foot .fragments-hint {
-      text-transform: none;
-      letter-spacing: 0.04em;
-      text-align: right;
-    }
 
     /* Fragments floating card */
     body.fragments-open { overflow: hidden; }
@@ -1762,8 +1745,7 @@
       .fragments-intro { max-width: none; text-align: left; font-size: 11px; line-height: 1.8; }
       .fragments-marquee { padding: 38px var(--gutter) 46px; }
       .fragment-card { --frag-h: clamp(190px, 56vw, 250px); }
-      .fragments-foot { gap: 12px; font-size: 10px; }
-      .fragments-foot .fragments-hint { max-width: 60%; }
+
       .fragments-lightbox { padding: 14px; }
       .fragments-modal {
         width: min(94vw, calc((90vh - 108px) * var(--ratio, 1.7778)));
@@ -1880,20 +1862,13 @@
     <section class="section fragments" id="fragments" aria-labelledby="fragmentsTitle">
       <div class="container">
         <div class="section-head fragments-head reveal">
-          <h2 class="section-title fragments-title" id="fragmentsTitle">Fragments<span class="title-cn">杂项</span></h2>
-          <p class="fragments-intro">一些没有归到项目里的实验、过程和小玩意。<br>点击卡片放大，视频可以播放。</p>
+          <h2 class="section-title fragments-title" id="fragmentsTitle">Fragments<span class="title-cn">碎片</span></h2>
+          <p class="fragments-intro">一些没有归到项目里的实验、过程和小玩意。</p>
         </div>
       </div>
 
-      <div class="fragments-marquee reveal" id="fragmentsMarquee" role="region" aria-roledescription="carousel" aria-label="Fragments 杂项横向轮播">
+      <div class="fragments-marquee reveal" id="fragmentsMarquee" role="region" aria-roledescription="carousel" aria-label="Fragments 碎片横向轮播">
         <div class="fragments-track" id="fragmentsTrack"></div>
-      </div>
-
-      <div class="container">
-        <div class="fragments-foot reveal" data-delay="1">
-          <span class="fragments-count"><span id="fragmentsCount">0</span> pieces</span>
-          <span class="fragments-hint">从左至右轮播 · 悬停暂停 · 滚轮滑动</span>
-        </div>
       </div>
     </section>
 
@@ -2965,7 +2940,6 @@ react/cjs/react-jsx-runtime.production.min.js:
 
       var track = document.getElementById('fragmentsTrack');
       var marquee = document.getElementById('fragmentsMarquee');
-      var countEl = document.getElementById('fragmentsCount');
       var lightbox = document.getElementById('fragmentsLightbox');
       var modal = document.getElementById('fragmentsModal');
       var modalMedia = document.getElementById('fragmentsModalMedia');
@@ -3045,7 +3019,6 @@ react/cjs/react-jsx-runtime.production.min.js:
         return group;
       }
 
-      if (countEl) countEl.textContent = String(items.length);
       track.appendChild(makeGroup(false));
       track.appendChild(makeGroup(true));
 
@@ -3089,39 +3062,40 @@ react/cjs/react-jsx-runtime.production.min.js:
         measureMarquee();
       });
 
+      track.addEventListener('pointerenter', function () {
+        hovering = true;
+      });
+      track.addEventListener('pointerleave', function () {
+        hovering = false;
+      });
+      track.addEventListener('pointerdown', function () {
+        dragging = true;
+      });
+      window.addEventListener('pointerup', function () {
+        dragging = false;
+      });
+      window.addEventListener('pointercancel', function () {
+        dragging = false;
+      });
+      track.addEventListener('wheel', function (event) {
+        if (!hovering || !lightbox.hidden || event.ctrlKey || !halfWidth) return;
+        var delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+        if (!delta) return;
+        event.preventDefault();
+        if (event.deltaMode === 1) delta *= 32;
+        else if (event.deltaMode === 2) delta *= marquee.clientWidth;
+        var next = marquee.scrollLeft + delta;
+        next = ((next % halfWidth) + halfWidth) % halfWidth;
+        marquee.scrollLeft = next;
+      }, { passive: false });
+
       if (section) {
-        section.addEventListener('pointerenter', function () {
-          hovering = true;
-        });
-        section.addEventListener('pointerleave', function () {
-          hovering = false;
-        });
-        section.addEventListener('pointerdown', function () {
-          dragging = true;
-        });
-        window.addEventListener('pointerup', function () {
-          dragging = false;
-        });
-        window.addEventListener('pointercancel', function () {
-          dragging = false;
-        });
         section.addEventListener('focusin', function () {
           focused = true;
         });
         section.addEventListener('focusout', function () {
           if (!section.contains(document.activeElement)) focused = false;
         });
-        section.addEventListener('wheel', function (event) {
-          if (!lightbox.hidden || event.ctrlKey || !halfWidth) return;
-          var delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
-          if (!delta) return;
-          event.preventDefault();
-          if (event.deltaMode === 1) delta *= 32;
-          else if (event.deltaMode === 2) delta *= marquee.clientWidth;
-          var next = marquee.scrollLeft + delta;
-          next = ((next % halfWidth) + halfWidth) % halfWidth;
-          marquee.scrollLeft = next;
-        }, { passive: false });
       }
 
       function trapFocus(event) {
