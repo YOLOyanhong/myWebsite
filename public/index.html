@@ -1593,13 +1593,9 @@
     }
     .fragment-item {
       flex: 0 0 auto;
-      transform: translateY(var(--frag-offset, 0px)) rotate(var(--frag-rotate, 0deg));
+      transform: none;
       transition: transform 0.45s var(--ease);
     }
-    .fragment-item:nth-child(4n + 1) { --frag-offset: 14px; --frag-rotate: -1.35deg; }
-    .fragment-item:nth-child(4n + 2) { --frag-offset: -16px; --frag-rotate: 0.9deg; }
-    .fragment-item:nth-child(4n + 3) { --frag-offset: 4px; --frag-rotate: -0.55deg; }
-    .fragment-item:nth-child(4n + 4) { --frag-offset: -9px; --frag-rotate: 1.25deg; }
     .fragment-card {
       position: relative;
       display: block;
@@ -3182,7 +3178,7 @@ react/cjs/react-jsx-runtime.production.min.js:
           video.playsInline = true;
           video.preload = 'metadata';
           video.loop = item.kind === 'animation';
-          video.muted = item.kind === 'animation';
+          video.muted = true;
           video.setAttribute('aria-label', item.name);
           modalMedia.appendChild(video);
           activeVideo = video;
