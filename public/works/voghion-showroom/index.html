@@ -12,6 +12,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23c6dfc8'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='29' font-weight='700' text-anchor='middle' fill='%232b2b2b'%3EY%3C/text%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <style>
+@font-face {
+  font-family: "MiSans";
+  src: url("../../assets/fonts/MiSansVF.woff2") format("woff2");
+  font-weight: 150 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --bg: #fafaf7;
   --bg-soft: #f3f5ef;
@@ -23,7 +30,7 @@
   --green-soft: #edf4ec;
   --green-deep: #6f9277;
   --white: #ffffff;
-  --font-sans: "Helvetica Neue", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+  --font-sans: "MiSans", "Helvetica Neue", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
   --gutter: clamp(24px, 5vw, 72px);
   --max-width: 1240px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -224,7 +231,7 @@ h1, h2, h3, p, figure { margin: 0; }
   .nav a { font-size: 11px; letter-spacing: 0.05em; }
   .page-main { padding-top: 64px; }
   .detail-hero { padding-top: 40px; padding-bottom: 58px; }
-  .detail-hero h1 { font-size: clamp(38px, 11.5vw, 56px); margin-top: 16px; }
+  .detail-hero h1 { font-size: clamp(32px, 10.8vw, 44px); margin-top: 16px; }
   .detail-hero .lede { font-size: 16px; line-height: 1.9; }
   .hero-meta { grid-template-columns: 1fr; gap: 4px; margin: 26px 0 28px; padding-top: 18px; }
   .hero-meta dt { margin-top: 8px; }
@@ -267,7 +274,7 @@ h1, h2, h3, p, figure { margin: 0; }
       <section class="detail-hero">
         <div class="detail-hero-copy">
           <p class="eyebrow"><a href="../../index.html#works">Works</a><span class="slash">/</span><span>2023.08 — 2023.11</span></p>
-          <h1>南湖基金小镇 · 唯今国际数字展厅</h1>
+          <h1>南湖基金小镇 ·<br>唯今国际数字展厅</h1>
           <dl class="hero-meta">
             <dt>年份</dt><dd>2023.08 — 2023.11</dd><dt>角色</dt><dd>创意策划 / 交互设计 / 全流程制作</dd><dt>场景</dt><dd>数字展厅 · 沉浸式投影</dd>
           </dl>
