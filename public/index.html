@@ -1572,32 +1572,24 @@
     .fragments-marquee {
       position: relative;
       width: 100%;
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: hidden;
       padding: 46px var(--gutter) 54px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overscroll-behavior-x: contain;
     }
+    .fragments-marquee::-webkit-scrollbar { display: none; }
     .fragments-track {
       display: flex;
       align-items: flex-start;
       width: max-content;
-      will-change: transform;
-      animation: fragments-marquee 95s linear infinite;
-    }
-    .fragments-marquee:focus-within .fragments-track,
-    .fragments-marquee.is-paused .fragments-track {
-      animation-play-state: paused;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .fragments-marquee:hover .fragments-track { animation-play-state: paused; }
     }
     .fragments-group {
       display: flex;
       align-items: flex-start;
-      gap: clamp(18px, 2.4vw, 34px);
-      padding-right: clamp(18px, 2.4vw, 34px);
-    }
-    @keyframes fragments-marquee {
-      from { transform: translate3d(-50%, 0, 0); }
-      to { transform: translate3d(0, 0, 0); }
+      gap: clamp(36px, 5vw, 70px);
+      padding-right: clamp(36px, 5vw, 70px);
     }
     .fragment-item {
       flex: 0 0 auto;
@@ -1616,7 +1608,7 @@
       padding: 0;
       margin: 0;
       border: 0;
-      border-radius: clamp(10px, 1.2vw, 16px);
+      border-radius: 0;
       overflow: hidden;
       background: #e5e9e1;
       box-shadow:
@@ -1649,7 +1641,7 @@
       display: grid;
       place-items: center;
       border: 1px solid rgba(43, 43, 43, 0.10);
-      border-radius: 50%;
+      border-radius: 0;
       color: var(--ink);
       background: rgba(250, 250, 247, 0.86);
       -webkit-backdrop-filter: blur(8px);
@@ -1695,57 +1687,40 @@
     .fragments-lightbox[hidden] { display: none; }
     .fragments-lightbox.is-open { opacity: 1; pointer-events: auto; }
     .fragments-modal {
+      position: relative;
       display: flex;
       flex-direction: column;
-      width: min(92vw, calc((86vh - 82px) * var(--ratio, 1.7778)));
+      width: min(92vw, calc((90vh - 116px) * var(--ratio, 1.7778)));
       max-width: 1220px;
-      max-height: 90vh;
-      overflow: hidden;
-      border-radius: 16px;
-      background: var(--white);
-      box-shadow:
-        0 36px 100px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(255, 255, 255, 0.35);
+      overflow: visible;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
       outline: none;
       transform: translateY(18px) scale(0.97);
       transition: transform 0.28s var(--ease);
     }
     .fragments-lightbox.is-open .fragments-modal { transform: translateY(0) scale(1); }
-    .fragments-modal-head {
-      flex: 0 0 auto;
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 18px 14px 22px;
-      background: var(--white);
-    }
-    .fragments-modal-title {
-      margin: 0;
-      color: var(--ink);
-      font-size: 18px;
-      font-weight: 550;
-      line-height: 1.35;
-      letter-spacing: -0.015em;
-    }
     .fragments-modal-close {
-      flex: 0 0 auto;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
       width: 36px;
       height: 36px;
       display: grid;
       place-items: center;
       padding: 0;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      color: var(--ink);
-      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 0;
+      color: #ffffff;
+      background: rgba(22, 25, 20, 0.48);
       cursor: pointer;
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
     }
     .fragments-modal-close:hover {
-      background: var(--bg-soft);
-      border-color: #d3d8cc;
+      background: rgba(22, 25, 20, 0.78);
+      border-color: #ffffff;
     }
     .fragments-modal-close:active { transform: scale(0.94); }
     .fragments-modal-close svg { width: 14px; height: 14px; }
@@ -1754,9 +1729,23 @@
       flex: 0 0 auto;
       width: 100%;
       aspect-ratio: var(--ratio, 1.7778);
+      overflow: hidden;
+      border-radius: 0;
       background: #0d100d;
     }
-    .fragments-modal-media.is-image { background: var(--bg-soft); }
+    .fragments-modal-media.is-image { background: transparent; }
+    .fragments-modal-caption {
+      padding: 15px 2px 2px;
+      color: #ffffff;
+    }
+    .fragments-modal-title {
+      margin: 0;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
     .fragments-modal-media img,
     .fragments-modal-media video {
       display: block;
@@ -1777,22 +1766,18 @@
       .fragments-intro { max-width: none; text-align: left; font-size: 11px; line-height: 1.8; }
       .fragments-marquee { padding: 38px var(--gutter) 46px; }
       .fragment-card { --frag-h: clamp(190px, 56vw, 250px); }
-      .fragments-track { animation-duration: 78s; }
       .fragments-foot { gap: 12px; font-size: 10px; }
-      .fragments-foot .fragments-hint { max-width: 55%; }
+      .fragments-foot .fragments-hint { max-width: 60%; }
       .fragments-lightbox { padding: 14px; }
       .fragments-modal {
-        width: min(94vw, calc((86vh - 70px) * var(--ratio, 1.7778)));
-        border-radius: 14px;
+        width: min(94vw, calc((90vh - 108px) * var(--ratio, 1.7778)));
+        border-radius: 0;
       }
-      .fragments-modal-head { min-height: 54px; padding: 10px 12px 10px 16px; gap: 10px; }
+      .fragments-modal-caption { padding: 10px 2px 0; }
       .fragments-modal-title { font-size: 15px; }
-      .fragments-modal-close { width: 32px; height: 32px; }
+      .fragments-modal-close { top: 8px; right: 8px; width: 32px; height: 32px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .fragments-track { animation: none !important; transform: none !important; }
-      .fragments-group.is-clone { display: none; }
-      .fragments-marquee { overflow-x: auto; scrollbar-width: thin; }
       .fragment-item { transform: none; }
       .fragments-modal { transform: none; }
     }
@@ -1911,7 +1896,7 @@
       <div class="container">
         <div class="fragments-foot reveal" data-delay="1">
           <span class="fragments-count"><span id="fragmentsCount">0</span> pieces</span>
-          <span class="fragments-hint">从左至右轮播 · 悬停暂停</span>
+          <span class="fragments-hint">从左至右轮播 · 悬停暂停 · 滚轮滑动</span>
         </div>
       </div>
     </section>
@@ -2954,15 +2939,15 @@ react/cjs/react-jsx-runtime.production.min.js:
 
   <div class="fragments-lightbox" id="fragmentsLightbox" hidden>
     <div class="fragments-modal" id="fragmentsModal" role="dialog" aria-modal="true" aria-labelledby="fragmentsModalTitle" tabindex="-1">
-      <div class="fragments-modal-head">
-        <h3 class="fragments-modal-title" id="fragmentsModalTitle"></h3>
-        <button class="fragments-modal-close" type="button" aria-label="关闭" data-fragments-close>
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
+      <button class="fragments-modal-close" type="button" aria-label="关闭" data-fragments-close>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
       <div class="fragments-modal-media" id="fragmentsModalMedia"></div>
+      <div class="fragments-modal-caption">
+        <h3 class="fragments-modal-title" id="fragmentsModalTitle"></h3>
+      </div>
     </div>
   </div>
 
@@ -2995,7 +2980,15 @@ react/cjs/react-jsx-runtime.production.min.js:
       var lastTrigger = null;
       var lastTriggerWasKeyboard = false;
       var closeTimer = 0;
-      var resumeTimer = 0;
+      var section = document.getElementById('fragments');
+      var halfWidth = 0;
+      var hovering = false;
+      var focused = false;
+      var dragging = false;
+      var modalOpen = false;
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var lastAutoTime = 0;
+      var autoAccumulator = 0;
       var playIcon = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1.5v11l9-5.5z" fill="currentColor"/></svg>';
 
       function makeCard(item) {
@@ -3013,7 +3006,7 @@ react/cjs/react-jsx-runtime.production.min.js:
         var img = document.createElement('img');
         img.src = item.card;
         img.alt = item.name;
-        img.loading = 'lazy';
+        img.loading = 'eager';
         img.decoding = 'async';
         img.draggable = false;
         button.appendChild(img);
@@ -3060,6 +3053,81 @@ react/cjs/react-jsx-runtime.production.min.js:
       track.appendChild(makeGroup(false));
       track.appendChild(makeGroup(true));
 
+      function measureMarquee() {
+        var group = track.querySelector('.fragments-group');
+        if (!group) return;
+        halfWidth = group.getBoundingClientRect().width;
+        if (halfWidth > 0 && marquee.scrollLeft > 0) {
+          marquee.scrollLeft = marquee.scrollLeft % halfWidth;
+        }
+      }
+
+      function shouldPauseMarquee() {
+        return hovering || focused || dragging || modalOpen || reduceMotion;
+      }
+
+      function autoTick(now) {
+        if (halfWidth > 0) {
+          if (lastAutoTime) {
+            var dt = Math.min(now - lastAutoTime, 100);
+            if (!shouldPauseMarquee()) {
+              autoAccumulator += dt * (window.innerWidth < 640 ? 0.035 : 0.06);
+              if (autoAccumulator >= 1) {
+                var move = Math.floor(autoAccumulator);
+                autoAccumulator -= move;
+                var next = marquee.scrollLeft - move;
+                while (next <= 0) next += halfWidth;
+                marquee.scrollLeft = next;
+              }
+            }
+          }
+          lastAutoTime = now;
+        }
+        requestAnimationFrame(autoTick);
+      }
+
+      measureMarquee();
+      if (halfWidth > 0) marquee.scrollLeft = halfWidth;
+      requestAnimationFrame(autoTick);
+      window.addEventListener('resize', function () {
+        measureMarquee();
+      });
+
+      if (section) {
+        section.addEventListener('pointerenter', function () {
+          hovering = true;
+        });
+        section.addEventListener('pointerleave', function () {
+          hovering = false;
+        });
+        section.addEventListener('pointerdown', function () {
+          dragging = true;
+        });
+        window.addEventListener('pointerup', function () {
+          dragging = false;
+        });
+        window.addEventListener('pointercancel', function () {
+          dragging = false;
+        });
+        section.addEventListener('focusin', function () {
+          focused = true;
+        });
+        section.addEventListener('focusout', function () {
+          if (!section.contains(document.activeElement)) focused = false;
+        });
+        section.addEventListener('wheel', function (event) {
+          if (!lightbox.hidden || event.ctrlKey || !halfWidth) return;
+          var delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+          if (!delta) return;
+          event.preventDefault();
+          if (event.deltaMode === 1) delta *= 32;
+          else if (event.deltaMode === 2) delta *= marquee.clientWidth;
+          var next = marquee.scrollLeft + delta;
+          next = ((next % halfWidth) + halfWidth) % halfWidth;
+          marquee.scrollLeft = next;
+        }, { passive: false });
+      }
+
       function trapFocus(event) {
         var focusable = modal.querySelectorAll('button:not([disabled]), video[controls], [href], [tabindex]:not([tabindex="-1"])');
         if (!focusable.length) {
@@ -3086,7 +3154,6 @@ react/cjs/react-jsx-runtime.production.min.js:
 
       function openFragment(item, trigger) {
         clearTimeout(closeTimer);
-        clearTimeout(resumeTimer);
 
         lastTrigger = trigger;
         lastTriggerWasKeyboard = !!(trigger && trigger.matches && trigger.matches(':focus-visible'));
@@ -3123,7 +3190,7 @@ react/cjs/react-jsx-runtime.production.min.js:
 
         lightbox.hidden = false;
         document.body.classList.add('fragments-open');
-        marquee.classList.add('is-paused');
+        modalOpen = true;
         if (activeVideo) {
           var attempt = activeVideo.play();
           if (attempt && attempt.catch) attempt.catch(function () {});
@@ -3140,7 +3207,7 @@ react/cjs/react-jsx-runtime.production.min.js:
 
         lightbox.classList.remove('is-open');
         document.body.classList.remove('fragments-open');
-        marquee.classList.remove('is-paused');
+        modalOpen = false;
 
         if (activeVideo) {
           activeVideo.pause();
@@ -3179,18 +3246,6 @@ react/cjs/react-jsx-runtime.production.min.js:
         if (event.key === 'Tab') trapFocus(event);
       });
 
-      marquee.addEventListener('pointerdown', function () {
-        clearTimeout(resumeTimer);
-        marquee.classList.add('is-paused');
-      }, { passive: true });
-
-      window.addEventListener('pointerup', function () {
-        if (!lightbox.hidden) return;
-        clearTimeout(resumeTimer);
-        resumeTimer = setTimeout(function () {
-          if (lightbox.hidden) marquee.classList.remove('is-paused');
-        }, 650);
-      }, { passive: true });
     })();
   </script>
 </body>
